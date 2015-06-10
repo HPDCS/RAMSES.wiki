@@ -50,6 +50,7 @@ All the API functions are visible to the programmer by including the `ABM.h` hea
 * `TOPOLOGY_STAR`
 * `TOPOLOGY_GRAPH`
 
+
     unsigned int FindRegion(int topology);
 
     unsigned int GetTargetRegion(unsigned int region_id, unsigned int direction);
