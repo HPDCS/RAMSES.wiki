@@ -79,12 +79,17 @@ The *EnvironmentUpdate* allows to schedule idle events to update the environment
 * `TOPOLOGY_STAR`
 * `TOPOLOGY_GRAPH`
 
-
+```c
     unsigned int FindRegion(int topology);
+```
 It returns a random destination region, adiacent to the current agent's position, towards which the current agent can move. The region is computed accordingly to the specific given environment's *topology*. Since the engine ensures that the move is "physically" legal, with repsect to the current topology, the function is not inteded to return other than the id of the possible target region.
 
+```c
     unsigned int GetTargetRegion(unsigned int region_id, unsigned int direction);
+```
 Conversely to *FindRegion*, *GetTargetRegion* allows the application to specify the direction towards which the agent wants to move. In particular, given a starting region *region* and the heading *direction*, it computes the identification number of the target adiacent region, if any. If no region is reachable, i.e. the agent is on one of the environment's boundaries, *GetTargetRegion* returns a negative number, hence the UINT_MAX value.
 
+```c
     int GetNeighbours(unsigned int **neighbours);
+```
 Agent could have the need to known whether other agents are present near them and who are they. *GetTargetRegion* allows to retrieve one agent's buddies actually hosted in the same region of the caller agent. The function takes a pointer to an array of unsigned integer, namely *neighbours*, in which the function stores mates identification numbers, and returns how many agents the current region hosts.
